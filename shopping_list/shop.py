@@ -1,40 +1,35 @@
 import sys
 from storage import load_list, save_list
 
+
 def add_item(name, price):
     items = load_list()
-
-    items.append({
-        "name": name,
-        "price": float(price)
-    })
-
+    items.append({"name": name, "price": float(price)})
     save_list(items)
-
     print(f"✓ Pievienots: {name} ({price} EUR)")
+
 
 def list_items():
     items = load_list()
-
     print("Iepirkumu saraksts:")
     for i, item in enumerate(items, 1):
         print(f"{i}. {item['name']} — {item['price']} EUR")
 
+
 def total():
     items = load_list()
-    total_price = sum(item["price"] for item in items)
-    print(f"Kopā: {total_price} EUR")
+    total = 0
+    for item in items:
+        total += item["price"]
+    print(f"Kopā: {round(total, 2)} EUR")
 
 
 def clear():
     save_list([])
-    print("Iepirkumu saraksts iztukšots.")
+    print("Saraksts notīrīts.")
+
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Lieto: add / list / total / clear")
-        sys.exit()
-
     command = sys.argv[1]
 
     if command == "add":
