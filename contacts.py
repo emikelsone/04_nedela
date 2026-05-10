@@ -41,6 +41,11 @@ def search_contacts(query):
 
 
 if __name__ == "__main__":
+   
+   if len(sys.argv) < 2:
+        print("Lieto: add / list / search")
+        sys.exit()
+
     command = sys.argv[1]
 
     if command == "add":
